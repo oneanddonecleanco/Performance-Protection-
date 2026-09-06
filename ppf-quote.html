@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPF &amp; Ceramic Quote Builder</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+  :root{
+    --bg:#0a0c10;
+    --bg-2:#0d1015;
+    --surface:#14171d;
+    --surface-2:#1b1f27;
+    --border:#262b35;
+    --text:#edeff3;
+    --text-dim:#9aa3b2;
+    --text-faint:#5c6472;
+    --accent:#2fd9c4;
+    --accent-dim:#1a3a37;
+    --accent-text:#06211d;
+    --danger:#ff6b57;
+    --success:#5fd98a;
+    --shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#eef1f4;
+      --bg-2:#e6e9ed;
+      --surface:#ffffff;
+      --surface-2:#f3f5f7;
+      --border:#dbdfe4;
+      --text:#161a20;
+      --text-dim:#5a6270;
+      --text-faint:#8990a0;
+      --accent:#0f9e8c;
+      --accent-dim:#d9f4f0;
+      --accent-text:#ffffff;
+      --danger:#c8402c;
+      --success:#1f9d5c;
+      --shadow: 0 20px 50px -24px rgba(20,30,40,0.25);
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#eef1f4;
+    --bg-2:#e6e9ed;
+    --surface:#ffffff;
+    --surface-2:#f3f5f7;
+    --border:#dbdfe4;
+    --text:#161a20;
+    --text-dim:#5a6270;
+    --text-faint:#8990a0;
+    --accent:#0f9e8c;
+    --accent-dim:#d9f4f0;
+    --accent-text:#ffffff;
+    --danger:#c8402c;
+    --success:#1f9d5c;
+    --shadow: 0 20px 50px -24px rgba(20,30,40,0.25);
+  }
+  :root[data-theme="dark"]{
+    --bg:#0a0c10;
+    --bg-2:#0d1015;
+    --surface:#14171d;
+    --surface-2:#1b1f27;
+    --border:#262b35;
+    --text:#edeff3;
+    --text-dim:#9aa3b2;
+    --text-faint:#5c6472;
+    --accent:#2fd9c4;
+    --accent-dim:#1a3a37;
+    --accent-text:#06211d;
+    --danger:#ff6b57;
+    --success:#5fd98a;
+    --shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 64px),
+      radial-gradient(1100px 600px at 15% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',ui-sans-serif,system-ui,sans-serif;
+    min-height:100vh;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:0 16px 64px;
+  }
+  h1,h2,h3{ font-family:'Rajdhani',sans-serif; text-wrap:balance; margin:0; letter-spacing:0.01em; }
+  .mono{ font-family:'IBM Plex Mono',ui-monospace,monospace; font-variant-numeric: tabular-nums; }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    width:100%; max-width:720px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; padding:22px 4px 18px;
+  }
+  .brand{ display:flex; flex-direction:column; gap:2px; }
+  .brand-name{ font-size:1.15rem; font-weight:700; letter-spacing:0.02em; }
+  .brand-sub{ font-size:0.78rem; color:var(--text-dim); }
+  .brand-phone{
+    font-family:'IBM Plex Mono',monospace; font-size:0.85rem; color:var(--accent);
+    text-decoration:none; border:1px solid var(--border); border-radius:999px;
+    padding:7px 14px; white-space:nowrap;
+  }
+
+  /* ---------- card ---------- */
+  .card{
+    width:100%; max-width:720px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+
+  /* progress */
+  .progress{ display:flex; border-bottom:1px solid var(--border); }
+  .progress .step{
+    flex:1; text-align:center; padding:14px 6px 12px;
+    font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--text-faint); border-bottom:3px solid transparent; font-weight:600;
+  }
+  .progress .step.done{ color:var(--text-dim); border-bottom-color:var(--accent); opacity:0.6; }
+  .progress .step.active{ color:var(--text); border-bottom-color:var(--accent); }
+
+  .panel{ padding:32px clamp(20px,4vw,40px) 36px; }
+  .panel h2{ font-size:1.5rem; font-weight:700; }
+  .eyebrow{ font-size:0.75rem; letter-spacing:0.09em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:6px; }
+  .lede{ color:var(--text-dim); font-size:0.92rem; margin-top:8px; line-height:1.5; }
+
+  .field{ margin-top:22px; }
+  label{ display:block; font-size:0.82rem; font-weight:600; color:var(--text-dim); margin-bottom:7px; }
+  input[type=text], input[type=tel], input[type=email], select{
+    width:100%; background:var(--surface-2); border:1px solid var(--border);
+    color:var(--text); border-radius:10px; padding:12px 14px; font-size:0.95rem;
+    font-family:inherit; outline:none; transition:border-color .15s;
+  }
+  input::placeholder{ color:var(--text-faint); }
+  input:focus, select:focus{ border-color:var(--accent); }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .hint{ font-size:0.78rem; color:var(--text-faint); margin-top:6px; }
+  .hint.match{ color:var(--success); }
+  .hint.nomatch{ color:var(--text-dim); }
+
+  /* option cards (packages, tiers) */
+  .opt-grid{ display:grid; gap:10px; margin-top:10px; }
+  .opt{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    border:1px solid var(--border); background:var(--surface-2);
+    border-radius:12px; padding:14px 16px; cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .opt:hover{ border-color:color-mix(in srgb, var(--accent) 50%, var(--border)); }
+  .opt.selected{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--surface-2)); }
+  .opt-left{ display:flex; align-items:center; gap:12px; }
+  .opt-radio{
+    width:18px; height:18px; border-radius:50%; border:2px solid var(--text-faint);
+    flex:none; position:relative;
+  }
+  .opt.selected .opt-radio{ border-color:var(--accent); }
+  .opt.selected .opt-radio::after{
+    content:''; position:absolute; inset:3px; border-radius:50%; background:var(--accent);
+  }
+  .opt-title{ font-weight:600; font-size:0.93rem; }
+  .opt-desc{ font-size:0.78rem; color:var(--text-faint); margin-top:2px; }
+  .opt-price{ font-family:'IBM Plex Mono',monospace; font-size:0.95rem; color:var(--text-dim); white-space:nowrap; }
+
+  .service-toggle{
+    display:flex; gap:10px; margin-top:8px;
+  }
+  .chip{
+    flex:1; text-align:center; padding:14px 10px; border-radius:12px;
+    border:1px solid var(--border); background:var(--surface-2); cursor:pointer;
+    font-weight:600; font-size:0.9rem; transition:border-color .15s, background .15s;
+  }
+  .chip.selected{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, var(--surface-2)); color:var(--text); }
+  .chip .chip-sub{ display:block; font-weight:400; font-size:0.74rem; color:var(--text-faint); margin-top:3px; }
+
+  .material-toggle{ display:flex; gap:10px; margin-top:10px; }
+  .seg{
+    flex:1; text-align:center; padding:10px; border-radius:9px; border:1px solid var(--border);
+    background:var(--surface-2); cursor:pointer; font-size:0.85rem; font-weight:600;
+  }
+  .seg.selected{ background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
+
+  .actions{ display:flex; justify-content:space-between; align-items:center; margin-top:32px; gap:12px; }
+  button{ font-family:inherit; cursor:pointer; }
+  .btn{
+    border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+    padding:12px 22px; border-radius:10px; font-weight:600; font-size:0.9rem;
+  }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-text); }
+  .btn.primary:disabled{ opacity:0.35; cursor:not-allowed; }
+  .btn.ghost{ background:transparent; }
+  .btn.block{ width:100%; padding:14px; font-size:0.95rem; }
+
+  /* estimate / receipt */
+  .receipt{
+    border:1px dashed var(--border); border-radius:14px; padding:20px 22px; margin-top:6px;
+    background:var(--surface-2);
+  }
+  .receipt-row{ display:flex; justify-content:space-between; gap:12px; padding:9px 0; font-size:0.88rem; border-bottom:1px solid var(--border); }
+  .receipt-row:last-child{ border-bottom:none; }
+  .receipt-row .label{ color:var(--text-dim); }
+  .receipt-row .label small{ display:block; color:var(--text-faint); font-size:0.74rem; margin-top:2px; }
+  .receipt-row .val{ font-family:'IBM Plex Mono',monospace; font-weight:600; white-space:nowrap; }
+  .receipt-total{
+    display:flex; justify-content:space-between; align-items:baseline; margin-top:14px; padding-top:14px;
+    border-top:1px solid var(--border);
+  }
+  .receipt-total .t-label{ font-size:0.95rem; font-weight:700; }
+  .receipt-total .t-val{ font-family:'IBM Plex Mono',monospace; font-size:1.9rem; font-weight:600; color:var(--accent); }
+  .disclaimer{ font-size:0.76rem; color:var(--text-faint); margin-top:14px; line-height:1.5; }
+
+  .cta-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+  .cta{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    padding:16px 10px; border-radius:12px; text-decoration:none; font-weight:700; font-size:0.92rem;
+    border:1px solid var(--border);
+  }
+  .cta.call{ background:var(--accent); color:var(--accent-text); border-color:var(--accent); }
+  .cta.text{ background:var(--surface); color:var(--text); }
+  .cta span.sub{ font-weight:400; font-size:0.74rem; opacity:0.85; }
+
+  .success-badge{
+    display:inline-flex; align-items:center; gap:8px; background:var(--accent-dim); color:var(--success);
+    border-radius:999px; padding:6px 14px; font-size:0.78rem; font-weight:600; margin-bottom:16px;
+  }
+  .success-badge .dot{ width:7px; height:7px; border-radius:50%; background:var(--success); }
+
+  footer{ margin-top:20px; text-align:center; color:var(--text-faint); font-size:0.75rem; max-width:720px; }
+
+  @media (max-width:520px){
+    .row2{ grid-template-columns:1fr; }
+    .cta-row{ grid-template-columns:1fr; }
+    .topbar{ flex-direction:column; align-items:flex-start; gap:10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-name">Performance Coating Solutions</div>
+    <div class="brand-sub">PPF &amp; Ceramic Coating &middot; Broward County, FL</div>
+  </div>
+  <a class="brand-phone" href="tel:12395717152">(239) 571-7152</a>
+</div>
+
+<div class="card">
+  <div class="progress" id="progress"></div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<footer>Estimates are generated instantly from typical pricing and are not final quotes. Final pricing is confirmed after a quick vehicle inspection.</footer>
+
+<script>
+(function(){
+
+  /* ============ VEHICLE LOOKUP ============ */
+  // class codes: sedan (Sedan/Coupe), midsize (Midsize Sedan/SUV, base), large (Large SUV/Truck), exotic (Exotic/Oversized)
+  var VEHICLES = [
+    ["Toyota","Corolla","sedan"],["Toyota","Corolla Cross","midsize"],["Toyota","Camry","midsize"],
+    ["Toyota","Avalon","midsize"],["Toyota","Prius","sedan"],["Toyota","Yaris","sedan"],
+    ["Toyota","Crown","midsize"],["Toyota","Mirai","midsize"],["Toyota","C-HR","sedan"],
+    ["Toyota","RAV4","midsize"],["Toyota","Venza","midsize"],["Toyota","Highlander","large"],
+    ["Toyota","4Runner","large"],["Toyota","Sequoia","large"],["Toyota","Land Cruiser","large"],
+    ["Toyota","Tacoma","large"],["Toyota","Tundra","large"],["Toyota","Sienna","midsize"],
+    ["Toyota","GR86","sedan"],["Toyota","GR Supra","sedan"],["Toyota","GR Corolla","sedan"],
+
+    ["Honda","Civic","sedan"],["Honda","Insight","sedan"],["Honda","Accord","midsize"],
+    ["Honda","HR-V","sedan"],["Honda","CR-V","midsize"],["Honda","Odyssey","midsize"],
+    ["Honda","Pilot","large"],["Honda","Passport","large"],["Honda","Ridgeline","large"],
+
+    ["Nissan","Versa","sedan"],["Nissan","Sentra","sedan"],["Nissan","Kicks","sedan"],
+    ["Nissan","Z","sedan"],["Nissan","Altima","midsize"],["Nissan","Maxima","midsize"],
+    ["Nissan","Rogue","midsize"],["Nissan","Murano","midsize"],["Nissan","Pathfinder","large"],
+    ["Nissan","Armada","large"],["Nissan","Titan","large"],["Nissan","Frontier","large"],
+    ["Nissan","GT-R","exotic"],
+
+    ["Hyundai","Accent","sedan"],["Hyundai","Elantra","sedan"],["Hyundai","Veloster","sedan"],
+    ["Hyundai","Venue","sedan"],["Hyundai","Kona","sedan"],["Hyundai","Ioniq 6","sedan"],
+    ["Hyundai","Sonata","midsize"],["Hyundai","Tucson","midsize"],["Hyundai","Santa Fe","midsize"],
+    ["Hyundai","Ioniq 5","midsize"],["Hyundai","Palisade","large"],["Hyundai","Santa Cruz","large"],
+
+    ["Kia","Rio","sedan"],["Kia","Forte","sedan"],["Kia","Soul","sedan"],["Kia","Seltos","sedan"],
+    ["Kia","K5","midsize"],["Kia","Sportage","midsize"],["Kia","Sorento","midsize"],
+    ["Kia","Carnival","midsize"],["Kia","EV6","midsize"],["Kia","Stinger","midsize"],
+    ["Kia","Telluride","large"],
+
+    ["Mazda","Mazda3","sedan"],["Mazda","CX-30","sedan"],["Mazda","MX-5 Miata","sedan"],
+    ["Mazda","Mazda6","midsize"],["Mazda","CX-5","midsize"],["Mazda","CX-50","midsize"],
+    ["Mazda","CX-9","large"],["Mazda","CX-90","large"],
+
+    ["Subaru","Impreza","sedan"],["Subaru","WRX","sedan"],["Subaru","BRZ","sedan"],
+    ["Subaru","Crosstrek","sedan"],["Subaru","Legacy","midsize"],["Subaru","Forester","midsize"],
+    ["Subaru","Outback","midsize"],["Subaru","Ascent","large"],
+
+    ["Volkswagen","Jetta","sedan"],["Volkswagen","Golf GTI","sedan"],["Volkswagen","Taos","sedan"],
+    ["Volkswagen","Passat","midsize"],["Volkswagen","Arteon","midsize"],["Volkswagen","Tiguan","midsize"],
+    ["Volkswagen","ID.4","midsize"],["Volkswagen","Atlas","large"],
+
+    ["Ford","Mustang","sedan"],["Ford","EcoSport","sedan"],["Ford","Escape","midsize"],
+    ["Ford","Edge","midsize"],["Ford","Bronco Sport","midsize"],["Ford","Explorer","large"],
+    ["Ford","Expedition","large"],["Ford","Bronco","large"],["Ford","Maverick","large"],
+    ["Ford","Ranger","large"],["Ford","F-150","large"],["Ford","F-250","large"],
+    ["Ford","F-350","exotic"],["Ford","Transit","large"],
+
+    ["Chevrolet","Spark","sedan"],["Chevrolet","Camaro","sedan"],["Chevrolet","Trax","sedan"],
+    ["Chevrolet","Malibu","midsize"],["Chevrolet","Trailblazer","midsize"],["Chevrolet","Equinox","midsize"],
+    ["Chevrolet","Blazer","midsize"],["Chevrolet","Traverse","large"],["Chevrolet","Tahoe","large"],
+    ["Chevrolet","Suburban","large"],["Chevrolet","Colorado","large"],["Chevrolet","Silverado 1500","large"],
+    ["Chevrolet","Silverado 2500HD","exotic"],["Chevrolet","Corvette","exotic"],
+
+    ["GMC","Terrain","midsize"],["GMC","Acadia","large"],["GMC","Yukon","large"],
+    ["GMC","Yukon XL","large"],["GMC","Canyon","large"],["GMC","Sierra 1500","large"],
+    ["GMC","Sierra 2500HD","exotic"],["GMC","Hummer EV","exotic"],
+
+    ["Ram","1500","large"],["Ram","2500","exotic"],["Ram","3500","exotic"],["Ram","ProMaster","large"],
+
+    ["Dodge","Charger","midsize"],["Dodge","Challenger","sedan"],["Dodge","Durango","large"],["Dodge","Hornet","sedan"],
+
+    ["Jeep","Renegade","sedan"],["Jeep","Compass","sedan"],["Jeep","Cherokee","midsize"],
+    ["Jeep","Grand Cherokee","large"],["Jeep","Wrangler","large"],["Jeep","Gladiator","large"],
+    ["Jeep","Wagoneer","exotic"],["Jeep","Grand Wagoneer","exotic"],
+
+    ["Chrysler","300","midsize"],["Chrysler","Pacifica","midsize"],
+
+    ["Buick","Encore","sedan"],["Buick","Envision","midsize"],["Buick","Enclave","large"],
+
+    ["Cadillac","CT4","sedan"],["Cadillac","XT4","sedan"],["Cadillac","CT5","midsize"],
+    ["Cadillac","XT5","midsize"],["Cadillac","Lyriq","midsize"],["Cadillac","XT6","large"],
+    ["Cadillac","Escalade","exotic"],["Cadillac","Escalade ESV","exotic"],
+
+    ["Lincoln","Corsair","midsize"],["Lincoln","Nautilus","midsize"],["Lincoln","Aviator","large"],
+    ["Lincoln","Navigator","exotic"],
+
+    ["Tesla","Model 3","sedan"],["Tesla","Model S","midsize"],["Tesla","Model Y","midsize"],
+    ["Tesla","Model X","large"],["Tesla","Cybertruck","large"],
+
+    ["BMW","2 Series","sedan"],["BMW","3 Series","sedan"],["BMW","4 Series","sedan"],
+    ["BMW","M3","sedan"],["BMW","M4","sedan"],["BMW","i4","sedan"],["BMW","X1","sedan"],
+    ["BMW","X3","midsize"],["BMW","5 Series","midsize"],["BMW","M5","midsize"],
+    ["BMW","X5","large"],["BMW","7 Series","exotic"],["BMW","X7","exotic"],
+
+    ["Mercedes-Benz","A-Class","sedan"],["Mercedes-Benz","CLA","sedan"],["Mercedes-Benz","GLA","sedan"],
+    ["Mercedes-Benz","C-Class","sedan"],["Mercedes-Benz","E-Class","midsize"],["Mercedes-Benz","GLC","midsize"],
+    ["Mercedes-Benz","GLE","large"],["Mercedes-Benz","GLS","exotic"],["Mercedes-Benz","S-Class","exotic"],
+    ["Mercedes-Benz","G-Class","exotic"],["Mercedes-Benz","AMG GT","exotic"],["Mercedes-Benz","Sprinter","large"],
+
+    ["Audi","A3","sedan"],["Audi","A4","sedan"],["Audi","Q3","sedan"],["Audi","A6","midsize"],
+    ["Audi","Q5","midsize"],["Audi","e-tron GT","midsize"],["Audi","Q7","large"],["Audi","Q8","large"],
+    ["Audi","A8","exotic"],["Audi","R8","exotic"],
+
+    ["Lexus","IS","sedan"],["Lexus","UX","sedan"],["Lexus","ES","midsize"],["Lexus","NX","midsize"],
+    ["Lexus","RX","midsize"],["Lexus","GX","large"],["Lexus","LS","exotic"],["Lexus","LX","exotic"],
+
+    ["Acura","Integra","sedan"],["Acura","TLX","midsize"],["Acura","RDX","midsize"],["Acura","MDX","large"],
+
+    ["Infiniti","Q50","midsize"],["Infiniti","QX50","midsize"],["Infiniti","QX60","large"],["Infiniti","QX80","exotic"],
+
+    ["Volvo","S60","sedan"],["Volvo","XC40","sedan"],["Volvo","S90","midsize"],["Volvo","XC60","midsize"],
+    ["Volvo","XC90","large"],
+
+    ["Porsche","718 Cayman","sedan"],["Porsche","718 Boxster","sedan"],["Porsche","Macan","midsize"],
+    ["Porsche","Panamera","midsize"],["Porsche","Taycan","midsize"],["Porsche","Cayenne","large"],
+    ["Porsche","911","exotic"],
+
+    ["Land Rover","Range Rover Evoque","midsize"],["Land Rover","Range Rover Velar","midsize"],
+    ["Land Rover","Discovery","large"],["Land Rover","Defender","large"],
+    ["Land Rover","Range Rover Sport","large"],["Land Rover","Range Rover","exotic"],
+
+    ["Mini","Cooper","sedan"],["Mini","Countryman","sedan"],
+    ["Fiat","500","sedan"],
+    ["Alfa Romeo","Giulia","sedan"],["Alfa Romeo","Stelvio","midsize"],
+
+    ["Genesis","G70","sedan"],["Genesis","G80","midsize"],["Genesis","GV70","midsize"],
+    ["Genesis","GV80","large"],["Genesis","G90","exotic"],
+
+    ["Maserati","Ghibli","midsize"],["Maserati","Quattroporte","large"],["Maserati","Levante","large"],
+    ["Maserati","MC20","exotic"],
+
+    ["Ferrari","Any Model","exotic"],["Lamborghini","Any Model","exotic"],["McLaren","Any Model","exotic"],
+    ["Bentley","Continental GT","exotic"],["Bentley","Bentayga","exotic"],["Bentley","Flying Spur","exotic"],
+    ["Rolls-Royce","Ghost","exotic"],["Rolls-Royce","Phantom","exotic"],["Rolls-Royce","Cullinan","exotic"],
+    ["Aston Martin","Vantage","exotic"],["Aston Martin","DB11","exotic"],["Aston Martin","DBX","exotic"],
+    ["Bugatti","Any Model","exotic"],
+
+    ["Hummer","H1","exotic"],["Hummer","H2","large"],
+    ["Mercedes-Benz","Metris","large"],["Ford","Transit Connect","midsize"]
+  ];
+
+  var SIZE_LABEL = {
+    sedan:"Sedan / Coupe", midsize:"Midsize Sedan / SUV", large:"Large SUV / Truck", exotic:"Exotic / Oversized"
+  };
+  var SIZE_EXAMPLES = {
+    sedan:"e.g. Corolla, Civic, Sentra, Elantra, Mazda3, Mini Cooper",
+    midsize:"e.g. Camry, Accord, RAV4, CR-V, Rogue, Model Y",
+    large:"e.g. F-150, Tahoe, Suburban, Grand Cherokee, Highlander",
+    exotic:"e.g. Ferrari, Lamborghini, Escalade ESV, dually trucks, RVs"
+  };
+
+  function normalize(s){ return (s||"").toLowerCase().replace(/[^a-z0-9]/g,""); }
+
+  var searchIndex = VEHICLES.map(function(v){
+    return { make:v[0], model:v[1], cls:v[2], key:normalize(v[0]+" "+v[1]) };
+  });
+
+  function findVehicle(query){
+    var q = normalize(query);
+    if(!q) return null;
+    var exact = searchIndex.filter(function(v){ return v.key===q; });
+    if(exact.length) return exact[0];
+    var contains = searchIndex.filter(function(v){ return v.key.indexOf(q)!==-1 || q.indexOf(v.key)!==-1; });
+    if(contains.length===1) return contains[0];
+    // try matching just the model or just make+model start
+    var starts = searchIndex.filter(function(v){ return v.key.indexOf(q)===0; });
+    if(starts.length===1) return starts[0];
+    return null;
+  }
+
+  /* ============ PRICING MODEL ============ */
+  var BASE = {
+    ppf: { partial: 1499, full: 3499 },              // Film pricing, Midsize/SUV base
+    ceramic: { "2yr":999, "3yr":1099, "6yr":1299, "8yr":1499, "life":1599 } // Midsize/SUV base
+  };
+  var LIQUID_DISCOUNT = 0.25;
+  var SIZE_STEP = { sedan:-1, midsize:0, large:1, exotic:2 };
+
+  function stepAdjust(base, steps){
+    var perStep = Math.max(base*0.20, 250);
+    return base + perStep*steps;
+  }
+  function roundPrice(n){ return Math.round(n/5)*5; }
+
+  function ppfPrice(pkg, material, sizeCls){
+    var b = stepAdjust(BASE.ppf[pkg], SIZE_STEP[sizeCls]);
+    if(material==="liquid") b = b*(1-LIQUID_DISCOUNT);
+    return roundPrice(b);
+  }
+  function ceramicPrice(tier, sizeCls){
+    return roundPrice(stepAdjust(BASE.ceramic[tier], SIZE_STEP[sizeCls]));
+  }
+  function money(n){ return "$" + n.toLocaleString("en-US"); }
+
+  var PPF_PACKAGES = [
+    { id:"partial", title:"Partial – Full Front", desc:"Bumper, partial hood & fenders, mirrors" },
+    { id:"full", title:"Full Car", desc:"Complete vehicle coverage, every panel" }
+  ];
+  var CERAMIC_TIERS = [
+    { id:"2yr", title:"2-Year Warranty" },
+    { id:"3yr", title:"3-Year Warranty" },
+    { id:"6yr", title:"6-Year Warranty" },
+    { id:"8yr", title:"8-Year Warranty" },
+    { id:"life", title:"Lifetime Warranty" }
+  ];
+
+  /* ============ STATE ============ */
+  var state = {
+    step: 0,
+    vehicleQuery: "",
+    matchedVehicle: null,
+    manualClass: "",
+    services: { ppf:false, ceramic:false },
+    ppfPackage: null,
+    ppfMaterial: "film",
+    ceramicTier: null,
+    contact: { name:"", phone:"", email:"" },
+    submitted: false
+  };
+
+  function currentSizeClass(){
+    if(state.matchedVehicle) return state.matchedVehicle.cls;
+    return state.manualClass || null;
+  }
+
+  var STEPS = ["Vehicle","Services","Contact","Estimate"];
+
+  /* ============ RENDER ============ */
+  var progressEl = document.getElementById("progress");
+  var panelEl = document.getElementById("panel");
+
+  function renderProgress(){
+    progressEl.innerHTML = STEPS.map(function(label, i){
+      var cls = i===state.step ? "active" : (i<state.step ? "done" : "");
+      return '<div class="step '+cls+'">'+label+'</div>';
+    }).join("");
+  }
+
+  function render(){
+    renderProgress();
+    if(state.step===0) renderVehicleStep();
+    else if(state.step===1) renderServicesStep();
+    else if(state.step===2) renderContactStep();
+    else renderEstimateStep();
+  }
+
+  function esc(s){ return (s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function renderVehicleStep(){
+    var v = state.matchedVehicle;
+    var sizeCls = currentSizeClass();
+    var matchHtml = "";
+    if(state.vehicleQuery.trim()){
+      if(v){
+        matchHtml = '<div class="hint match">Matched: '+esc(v.make)+' '+esc(v.model)+' &rarr; '+SIZE_LABEL[v.cls]+'</div>';
+      } else {
+        matchHtml = '<div class="hint nomatch">No exact match found — pick the closest size class below.</div>';
+      }
+    }
+    var showManual = state.vehicleQuery.trim() && !v;
+
+    panelEl.innerHTML =
+      '<div class="eyebrow">Step 1 of 4</div>'+
+      '<h2>What are we protecting?</h2>'+
+      '<p class="lede">Tell us the make and model and we\'ll size the job automatically — a Corolla and a Camry aren\'t priced the same.</p>'+
+      '<div class="field">'+
+        '<label for="vq">Year, Make &amp; Model</label>'+
+        '<input type="text" id="vq" placeholder="e.g. 2022 Toyota Camry" value="'+esc(state.vehicleQuery)+'" autocomplete="off">'+
+        matchHtml+
+      '</div>'+
+      (showManual ?
+        '<div class="field">'+
+          '<label>Closest size class</label>'+
+          '<div class="opt-grid" id="manualClasses">'+
+            Object.keys(SIZE_LABEL).map(function(k){
+              var sel = state.manualClass===k ? " selected" : "";
+              return '<div class="opt'+sel+'" data-cls="'+k+'">'+
+                '<div class="opt-left"><div class="opt-radio"></div>'+
+                '<div><div class="opt-title">'+SIZE_LABEL[k]+'</div><div class="opt-desc">'+SIZE_EXAMPLES[k]+'</div></div></div>'+
+              '</div>';
+            }).join("")+
+          '</div>'+
+        '</div>'
+        : "")+
+      '<div class="actions">'+
+        '<span></span>'+
+        '<button class="btn primary" id="next" '+(sizeCls?"":"disabled")+'>Continue</button>'+
+      '</div>';
+
+    document.getElementById("vq").addEventListener("input", function(e){
+      state.vehicleQuery = e.target.value;
+      state.matchedVehicle = findVehicle(e.target.value);
+      if(state.matchedVehicle) state.manualClass = "";
+      var caret = e.target.selectionStart;
+      render();
+      var freshInput = document.getElementById("vq");
+      if(freshInput){
+        freshInput.focus();
+        try{ freshInput.setSelectionRange(caret, caret); }catch(err){}
+      }
+    });
+    if(showManual){
+      Array.prototype.forEach.call(document.querySelectorAll("#manualClasses .opt"), function(el){
+        el.addEventListener("click", function(){
+          state.manualClass = el.getAttribute("data-cls");
+          render();
+        });
+      });
+    }
+    document.getElementById("next").addEventListener("click", function(){
+      if(!currentSizeClass()) return;
+      state.step = 1; render();
+    });
+  }
+
+  function renderServicesStep(){
+    var sizeCls = currentSizeClass();
+    var canContinue = (state.services.ppf && state.ppfPackage) || (state.services.ceramic && state.ceramicTier);
+
+    var ppfPkgHtml = state.services.ppf ? (
+      '<div class="field"><label>PPF Coverage</label><div class="opt-grid">'+
+      PPF_PACKAGES.map(function(p){
+        var sel = state.ppfPackage===p.id ? " selected" : "";
+        var price = money(ppfPrice(p.id, state.ppfMaterial, sizeCls));
+        return '<div class="opt'+sel+'" data-ppf="'+p.id+'">'+
+          '<div class="opt-left"><div class="opt-radio"></div>'+
+          '<div><div class="opt-title">'+p.title+'</div><div class="opt-desc">'+p.desc+'</div></div></div>'+
+          '<div class="opt-price">'+price+'</div>'+
+        '</div>';
+      }).join("")+
+      '</div>'+
+      '<div class="material-toggle">'+
+        '<div class="seg'+(state.ppfMaterial==="film"?" selected":"")+'" data-mat="film">Film</div>'+
+        '<div class="seg'+(state.ppfMaterial==="liquid"?" selected":"")+'" data-mat="liquid">Liquid (25% less)</div>'+
+      '</div>'+
+      '</div>'
+    ) : "";
+
+    var ceramicHtml = state.services.ceramic ? (
+      '<div class="field"><label>Ceramic Coating Warranty</label><div class="opt-grid">'+
+      CERAMIC_TIERS.map(function(t){
+        var sel = state.ceramicTier===t.id ? " selected" : "";
+        var price = money(ceramicPrice(t.id, sizeCls));
+        return '<div class="opt'+sel+'" data-ceramic="'+t.id+'">'+
+          '<div class="opt-left"><div class="opt-radio"></div>'+
+          '<div class="opt-title">'+t.title+'</div></div>'+
+          '<div class="opt-price">'+price+'</div>'+
+        '</div>';
+      }).join("")+
+      '</div></div>'
+    ) : "";
+
+    panelEl.innerHTML =
+      '<div class="eyebrow">Step 2 of 4</div>'+
+      '<h2>Choose your service'+(sizeCls?' <span style="color:var(--text-faint);font-size:1rem;">&middot; '+SIZE_LABEL[sizeCls]+'</span>':'')+'</h2>'+
+      '<p class="lede">Pick one or both — prices update instantly for your vehicle\'s size class.</p>'+
+      '<div class="service-toggle">'+
+        '<div class="chip'+(state.services.ppf?" selected":"")+'" data-svc="ppf">Paint Protection Film<span class="chip-sub">Impact &amp; rock chip protection</span></div>'+
+        '<div class="chip'+(state.services.ceramic?" selected":"")+'" data-svc="ceramic">Ceramic Coating<span class="chip-sub">Gloss &amp; chemical resistance</span></div>'+
+      '</div>'+
+      ppfPkgHtml+
+      ceramicHtml+
+      '<div class="actions">'+
+        '<button class="btn ghost" id="back">Back</button>'+
+        '<button class="btn primary" id="next" '+(canContinue?"":"disabled")+'>Continue</button>'+
+      '</div>';
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-svc]'), function(el){
+      el.addEventListener("click", function(){
+        var k = el.getAttribute("data-svc");
+        state.services[k] = !state.services[k];
+        render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ppf]'), function(el){
+      el.addEventListener("click", function(){ state.ppfPackage = el.getAttribute("data-ppf"); render(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ceramic]'), function(el){
+      el.addEventListener("click", function(){ state.ceramicTier = el.getAttribute("data-ceramic"); render(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mat]'), function(el){
+      el.addEventListener("click", function(){ state.ppfMaterial = el.getAttribute("data-mat"); render(); });
+    });
+    document.getElementById("back").addEventListener("click", function(){ state.step=0; render(); });
+    document.getElementById("next").addEventListener("click", function(){
+      if(!canContinue) return;
+      state.step = 2; render();
+    });
+  }
+
+  function renderContactStep(){
+    var c = state.contact;
+    var canContinue = c.name.trim() && (c.phone.trim() || c.email.trim());
+    panelEl.innerHTML =
+      '<div class="eyebrow">Step 3 of 4</div>'+
+      '<h2>Where should we send this?</h2>'+
+      '<p class="lede">A few details so we can follow up and hold your estimate.</p>'+
+      '<div class="field"><label for="cname">Full Name</label>'+
+        '<input type="text" id="cname" placeholder="Jane Rivera" value="'+esc(c.name)+'"></div>'+
+      '<div class="field row2">'+
+        '<div><label for="cphone">Phone</label><input type="tel" id="cphone" placeholder="(555) 555-0100" value="'+esc(c.phone)+'"></div>'+
+        '<div><label for="cemail">Email</label><input type="email" id="cemail" placeholder="jane@email.com" value="'+esc(c.email)+'"></div>'+
+      '</div>'+
+      '<p class="hint">At least a phone or email is needed.</p>'+
+      '<div class="actions">'+
+        '<button class="btn ghost" id="back">Back</button>'+
+        '<button class="btn primary" id="next" '+(canContinue?"":"disabled")+'>See My Estimate</button>'+
+      '</div>';
+
+    ["cname","cphone","cemail"].forEach(function(id){
+      document.getElementById(id).addEventListener("input", function(e){
+        var map = {cname:"name", cphone:"phone", cemail:"email"};
+        state.contact[map[id]] = e.target.value;
+        document.getElementById("next").disabled = !(state.contact.name.trim() && (state.contact.phone.trim()||state.contact.email.trim()));
+      });
+    });
+    document.getElementById("back").addEventListener("click", function(){ state.step=1; render(); });
+    document.getElementById("next").addEventListener("click", function(){
+      if(!(state.contact.name.trim() && (state.contact.phone.trim()||state.contact.email.trim()))) return;
+      state.step = 3; render();
+    });
+  }
+
+  function renderEstimateStep(){
+    var sizeCls = currentSizeClass();
+    var vehicleLabel = state.matchedVehicle ? (state.matchedVehicle.make+" "+state.matchedVehicle.model) : (state.vehicleQuery || "Your vehicle");
+    var rows = [];
+    var total = 0;
+
+    if(state.services.ppf && state.ppfPackage){
+      var pkg = PPF_PACKAGES.filter(function(p){return p.id===state.ppfPackage;})[0];
+      var pPrice = ppfPrice(state.ppfPackage, state.ppfMaterial, sizeCls);
+      total += pPrice;
+      rows.push({
+        label: "PPF — " + pkg.title,
+        sub: (state.ppfMaterial==="liquid"?"Liquid PPF":"Film PPF") + " &middot; " + SIZE_LABEL[sizeCls],
+        val: money(pPrice)
+      });
+    }
+    if(state.services.ceramic && state.ceramicTier){
+      var tier = CERAMIC_TIERS.filter(function(t){return t.id===state.ceramicTier;})[0];
+      var cPrice = ceramicPrice(state.ceramicTier, sizeCls);
+      total += cPrice;
+      rows.push({
+        label: "Ceramic Coating — " + tier.title,
+        sub: SIZE_LABEL[sizeCls],
+        val: money(cPrice)
+      });
+    }
+
+    var summaryText = "Quote for " + vehicleLabel + " (" + SIZE_LABEL[sizeCls] + "): " +
+      rows.map(function(r){ return r.label.replace(/&middot;|&mdash;|—/g,"-") + " " + r.val; }).join("; ") +
+      ". Total estimate: " + money(total) + ". Name: " + state.contact.name +
+      (state.contact.phone? ", Phone: "+state.contact.phone : "") +
+      (state.contact.email? ", Email: "+state.contact.email : "");
+
+    var smsHref = "sms:12395717152?body=" + encodeURIComponent(summaryText);
+    var telHref = "tel:12395717152";
+
+    panelEl.innerHTML =
+      '<div class="success-badge"><span class="dot"></span> Estimate ready</div>'+
+      '<h2>'+esc(vehicleLabel)+'</h2>'+
+      '<p class="lede">'+SIZE_LABEL[sizeCls]+' &middot; Prepared for '+esc(state.contact.name)+'</p>'+
+      '<div class="receipt">'+
+        rows.map(function(r){
+          return '<div class="receipt-row"><div class="label">'+r.label+'<small>'+r.sub+'</small></div><div class="val">'+r.val+'</div></div>';
+        }).join("")+
+        '<div class="receipt-total"><div class="t-label">Estimated Total</div><div class="t-val">'+money(total)+'</div></div>'+
+      '</div>'+
+      '<p class="disclaimer">This is an instant estimate based on typical vehicle dimensions for this size class. Final pricing is confirmed after we see the vehicle in person — heavily modified panels, prior paint damage, or oversized aftermarket parts may adjust the price.</p>'+
+      '<div class="cta-row">'+
+        '<a class="cta call" href="'+telHref+'" target="_blank" rel="noopener">Call to Book<span class="sub">(239) 571-7152</span></a>'+
+        '<a class="cta text" href="'+smsHref+'" target="_blank" rel="noopener">Text This Quote<span class="sub">Opens your messages app</span></a>'+
+      '</div>'+
+      '<button class="btn block ghost" id="copyBtn" style="margin-top:10px;">Copy Quote Details</button>'+
+      '<p class="hint" style="text-align:center;margin-top:8px;">On a computer? Texting won\'t open a messages app — copy the details above and email or text them to (239) 571-7152 instead.</p>'+
+      '<div class="actions">'+
+        '<button class="btn ghost" id="back">Back</button>'+
+        '<button class="btn ghost" id="restart">Start a New Quote</button>'+
+      '</div>';
+
+    document.getElementById("copyBtn").addEventListener("click", function(){
+      var btn = document.getElementById("copyBtn");
+      function done(ok){
+        btn.textContent = ok ? "Copied!" : "Couldn't copy — select the text manually";
+        setTimeout(function(){ btn.textContent = "Copy Quote Details"; }, 2200);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(summaryText).then(function(){ done(true); }).catch(function(){ done(false); });
+      } else {
+        try{
+          var ta = document.createElement("textarea");
+          ta.value = summaryText;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done(true);
+        }catch(err){ done(false); }
+      }
+    });
+    document.getElementById("back").addEventListener("click", function(){ state.step=2; render(); });
+    document.getElementById("restart").addEventListener("click", function(){
+      state = { step:0, vehicleQuery:"", matchedVehicle:null, manualClass:"", services:{ppf:false,ceramic:false},
+        ppfPackage:null, ppfMaterial:"film", ceramicTier:null, contact:{name:"",phone:"",email:""}, submitted:false };
+      render();
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
