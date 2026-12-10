@@ -1,61 +1,61 @@
-Tracker row,Priority,Business,Decision maker found,Email found,Other phone / website,How sure
-2,A,Edd Helms Electric & Air Conditioning,"Wade Helms, President/CEO; Stacy Cusano, customer contact",,eddhelms.com; 800-329-2520,Names from BBB
-3,A,Air Condition Army,,,Alt phone 954-204-3433 (Rheem dealer listing),Nothing found
-4,A,Ultracool AC Heating Inc,"Neil Singh, Owner/Managing Partner",,,Name from an Angi review reply; confirm on call
-5,A,Zoom Zoom Air Conditioning,,,,Nothing found
-6,A,Ask For Cool Air Conditioning,,,,Nothing found
-7,A,West End Plumbing Inc.,"Adam Stricker, President (office mgr Alana Carlson)",,Fax 954-741-5291,BBB; website confirms owner 'Adam'
-8,A,24-7 Plumbing FL Inc,,,,Nothing found online under this name
-9,A,Better Call Steve Plumbing & Electric,,,,Nothing found
-10,A,Dave's Pest Control (Plantation),Dave Penttila (owner per data sites),,davespestcontrol.com; HQ is Daytona Beach,Unverified; ask for local branch manager
-11,A,Quality Termite and Pest Control,"Jenny Chapter, Owner",,qualitypestinc.com,Named in a local magazine profile
-12,A,Cousins USA Pest Control,,,,Nothing found (family-owned)
-13,A,911 Restoration Inc.,"Tomas Lelczuk, Owner",,911restorationmiami.com; alt 305-521-8060,Several listings agree
-14,A,SERVPRO of Sunrise,"Russell & Jennifer Locandro, Owners",sp9489@SERVPROofsunrise.com,Office line 954-748-7887,From SERVPRO's own site
-15,A,Cinergy Restoration,Alexander Caccavale (owner per BuildZoom),,cbirestorations.com,Unverified
-16,A,All American Moving and Storage,Chad (contact on federal DOT registration),CHAD@ALLAMERICANMOVINGANDSTORAGE.COM,954-637-2485,From FMCSA carrier registration
-17,A,Garage Door Kingdom,,,,Nothing found
-18,A,Grace Funeral Chapels,"Managing Funeral Director: Mandisa Tomlinson or Ansa Larkin",,gracefuneralchapels.com,Two versions of their staff page disagree; ask who manages vehicles
-19,A,T. M. Ralph Funeral Homes,,,,Nothing found
-20,A,Forest Lawn Funeral Home & Memorial Gardens,,,Dignity Memorial (corporate) location,Ask for the general manager
-21,A,Bailey Memorial,,,baileymemorial.com; Dignity Memorial location,Ask for the general manager
-22,A,Elijah Bell's Funeral Services,,,Now 'Bell's Funeral Home & Cremation'; bellsfuneralservices.com,Nothing found
-23,A,Fred Hunter's Funeral Home (Davie),,,Dignity Memorial location,Ask for the general manager
-24,A,Kraeer Funeral Home & Cremation Center,Robert D. Russell (family; active in the homes),,Dignity Memorial location,From company history page
-25,A,American Medical Response (AMR),"Yaima Acosta, Operations Director, AMR South Florida",,Local office 954-776-3300,Regional role; may be out of date
-26,A,Tri County Medical Transportation,,,,Nothing found
-27,A,Henry & Ed Transportation,,,,Nothing found
-28,A,Infinity Transportation Inc,"Shawn Wilson, President",info@infinity-transportation.com,Toll-free 866-247-5466,Email from an airport services listing; may be old
-29,A,VIP Limo & Car Service of Fort Lauderdale,,,,Nothing found
-30,B,Coastline Pool Service Inc,"Steve Schaefer, Owner",,coastlinepools.net,From company's own Google Site
-31,B,The Blue Pool Guys of Weston,,,,Nothing found
-32,B,JTS Pool Services,Jaime (owner; first name from reviews),,,Unverified
-33,B,Plantation Pools LLC,,,,Nothing found; address in listings differs
-34,B,Priority Pest Control Corp,,,prioritypestc.com,Nothing found
-35,B,Aqua Express Restoration,,,,Nothing found
-36,B,HRP Restoration,,,,Nothing found
-37,B,Suitable Movers,Esteban Gonzalez (founder; on DOT record),,USDOT 2813031,Name from mover directories
-38,B,Guru Movers,Alex (owner; first name from reviews),,,Unverified
-39,B,Great American Plumbing & Drain Cleaning,"Joe Meloi (Joseph C. Meloi Jr), Owner",jmeloi@comcast.net,greatamericanplumbing.com,Email from an older UF vendor list; may be stale
-40,B,Allsite Electric LLC,,,allsiteelectric.com,Nothing found
-41,B,Gerhold Electric Inc.,,,,Nothing found (~20 employees)
-42,B,Revo Roofing,,,revoroofingfl.com,Nothing found
-43,B,Florida Roofing Pros,,,,Nothing found
-44,B,Fire Line Inc,CEO initials 'JK' (ZoomInfo),,fire-line.net; alt 954-572-6441,Name hidden behind paywall
-45,B,Prestige Fire Protection Inc.,,,,Nothing found
-46,B,Alpha Security and Fire Alarm Services,,,,Nothing found
-47,B,Quickstop Transportation Services,,,Owner line on NPI record 954-803-4455,Phone only
-48,B,Towxperts LLC,,,,Nothing found
-49,B,Guardian Professional Security,Owner initials 'K. P.' (data site),,,Unverified
-50,B,Coral Springs Funeral Home,,,coralspringsfuneralhome.com,Nothing found
-51,B,Casey Myers-Love And Grace Funeral and Cremation,,,,Nothing found
-52,B,Emmanuel Funeral Home,,,,Nothing found
-53,B,Monarch Funeral Home & Cremation Services,,,,Nothing found (family-owned 55+ yrs)
-54,B,Makaya Care Transportation,,,,Nothing found
-55,B,ITDV Non-Emergency Medical Transportation,,,1872 SW 29th Ave Fort Lauderdale,Nothing found
-56,B,Fast Ice Limousine Services,,fasticeusa@gmail.com,fasticeusa.com,General inbox from Trustpilot listing
-57,B,Carey Limousine Florida,,,Corporate reservations 800-336-4646,National company; ask for local ops manager
-58,C,The Broken Spring Garage Door Repair,,,,Nothing found
-59,C,Alltronics Appliances & HVAC,,,,Nothing found
-60,C,Synergy Cleaning Solutions,,,,Nothing found
-61,C,O C Landscaping,,,oclandscapingweston.com,Nothing found
+Tracker row,Priority,Business,Decision maker(s) and title,Best email,Other emails seen,Cell / direct line (published by the business),Main phone,Notes
+2,A,Edd Helms Electric & Air Conditioning,"Wade Helms, President/CEO; Stacy Cusano, customer contact",info@eddhelms.com,tradeshows@eddhelms.com,,954-838-5559,Large company; ask for fleet or operations manager
+3,A,Air Condition Army,"Christopher Franzese, Managing Member (owner); Matthew Zarick, Manager",,,,954-867-8484,Names from Sunbiz and BBB; no email published
+4,A,Ultracool AC Heating Inc,"Neil Singh, Director/Owner",,,Alt line 954-742-8061,954-452-8101,BBB
+5,A,Zoom Zoom Air Conditioning,"Eric Sommer, President (2nd-generation owner)",contact@callzoomzoom.com,info@zoomzoomac.com; amanda@zoomzoomac.com,Urgent line 954-620-8597,954-465-0653,Legal name Zoom Zoom AC Inc
+6,A,Ask For Cool Air Conditioning,"Nigel Findley, President/Owner",service@askforcool.com,,,954-678-6764,Sunbiz + BBB
+7,A,West End Plumbing Inc.,"Adam Stricker, President/Owner; Alana Carlson, office manager",customerservice@westendplumbing.com,aiwep@yahoo.com,,954-741-5271,Emails from directories; confirm
+8,A,24-7 Plumbing FL Inc,"Maimon Atias, President; Mordechay Kind, VP",247FLplumbing@gmail.com,,,954-686-6652,Sunbiz; email on company site
+9,A,Better Call Steve Plumbing & Electric,"Michael Gordon, Manager",info@bettercallsteveplumbing.com,mike@bettercallsteveplumbing.com,,954-507-8383,Owner not named publicly
+10,A,Dave's Pest Control (Plantation),"David Penttila, owner; Chad Carbonell, General Manager (Port Orange HQ)",info@davespestcontrol.com,,,386-767-7451 (HQ),Multi-location; ask HQ for the Broward branch manager
+11,A,Quality Termite and Pest Control,"Jenny Chapter, President/Owner",quality@qualitytermite.net,qualitypestcontrol@outlook.com,,954-842-9411,Email from company's own site
+12,A,Cousins USA Pest Control,"Shequir J. Issa, President/Owner",,,,954-372-2550,Sunbiz; no email published
+13,A,911 Restoration Inc.,"Tomas Lelczuk, CEO/Owner",tomas@911restoration.com,,,305-280-0755,Email from a contact-data site; unverified
+14,A,SERVPRO of Sunrise,"Russell & Jennifer Locandro, Owners",sp9489@SERVPROofsunrise.com,,,954-748-7887,From SERVPRO's own site
+15,A,Cinergy Restoration,"Alexander Caccavale, President/Owner; Barbara Caccavale, EVP",cinergy@cbirestorations.com,,,954-397-7707,BBB + Nextdoor
+16,A,All American Moving and Storage,Chad (registered contact),CHAD@allamericanmovingandstorage.com,,,954-637-2485,Federal DOT registration
+17,A,Garage Door Kingdom,"Yarin Ifergan, Owner/Managing Member",office@garagedoorkingdomllc.biz,,,786-258-8283,Company website
+18,A,Grace Funeral Chapels,"Jose (Joe) Pedreira, Owner/President; Mandisa Tomlinson, Managing Funeral Director",info@gracefuneralchapels.com,family@gracefuneralchapels.com,,954-484-1833,Owner from Independent Funeral Directors of FL directory
+19,A,T. M. Ralph Funeral Homes,"Thomas M. Ralph, President/Founder",tmralph@yahoo.com,,,954-587-6888,Email from their Facebook page
+20,A,Forest Lawn Funeral Home & Memorial Gardens,"Rohaema Smith, General Manager",,,,954-523-6700,Dignity Memorial (corporate); GM name from review replies
+21,A,Bailey Memorial,"Jose M. Martorell, General Manager",,,,954-721-3300,Dignity Memorial (corporate)
+22,A,Elijah Bell's Funeral Services,"Elijah Bell, Owner/Manager (with Mikara Bell)",info@bellsfuneralservices.com,,,954-714-6080,Now 'Bell's Funeral Home & Cremation'
+23,A,Fred Hunter's Funeral Home (Davie),"Kevin Quinn, owner (Quinn family); GM unconfirmed",,,,954-989-1550,Dignity Memorial network; ask for the location manager
+24,A,Kraeer Funeral Home & Cremation Center,"Natalia Echeverry and Michael E. Tabers, Managers",,,,954-753-8960,Dignity Memorial (corporate)
+25,A,American Medical Response (AMR),"Yaima Acosta, Operations Director, AMR South Florida",,,,954-776-3300,National company; vendor approval likely needed
+26,A,Tri County Medical Transportation,"Olivia Katrych, President; Dennis Katrych, CEO",,,,954-942-3599,Company staff page + Sunbiz
+27,A,Henry & Ed Transportation,"Winnifred J. Christie, President",christie@henryandedtransport.com,,Cell 954-918-2704,954-497-3020,All from company's own contact page
+28,A,Infinity Transportation Inc,"Shawn Wilson, President",info@infinity-transportation.com,,,954-252-5466,Veteran-owned
+29,A,VIP Limo & Car Service of Fort Lauderdale,,,,,954-526-0101,Owner not found
+30,B,Coastline Pool Service Inc,"Steve Schaefer, President/Owner",sales@coastlinepools.net,,,954-742-3316,Company site + BBB
+31,B,The Blue Pool Guys of Weston,,,,,954-960-3555,Only a contact form on westonpoolguys.com
+32,B,JTS Pool Services,"Jaime A. Tapia, Owner",jtspoolinc@gmail.com,jaime.tapia@aol.com,,954-370-6159,Owner from Broward license record
+33,B,Plantation Pools LLC,"Ryan Mathwich, Manager/Owner",,,,954-851-2117,Sunbiz
+34,B,Priority Pest Control Corp,"Steven Figueroa, President/Owner; Jeffrey Ward, Co-owner",,,,754-422-6967,Names from LinkedIn/ZoomInfo
+35,B,Aqua Express Restoration,"Ezequiel Ramirez, CEO",ezequiel@aquaexpressrestoration.com,info@aquaexpressrestoration.com,,954-539-7714,One LLC was dissolved Aug 2026; confirm still operating
+36,B,HRP Restoration,"Shay Shlomo, Owner",info@hrprestoration.com,,,954-275-7627,Company website
+37,B,Suitable Movers,"Esteban Gonzalez, Founder/Owner",info@suitablemovers.com,suitablemovers@gmail.com,Alt 305-563-6683,954-595-2657,Company website
+38,B,Guru Movers,"Alex Franco, Owner",g.alex.franco.11@gmail.com,,,954-594-2664,Email from directory listings
+39,B,Great American Plumbing & Drain Cleaning,"Joseph C. Meloi Jr., Owner",jmeloi@comcast.net,,,954-578-1080,Email from an older list; may be stale
+40,B,Allsite Electric LLC,"Patrickson Canoville, Managing Member/Owner",service@allsiteelectric.com,,,954-636-4288,State license + city permit record
+41,B,Gerhold Electric Inc.,"Clayton Gerhold, President",,,,754-581-4510,FL registry
+42,B,Revo Roofing,"Juan Lamonaca, President/Owner",,,,954-833-6542,BBB + company site
+43,B,Florida Roofing Pros,"Eric Beckner, management",,,,954-806-2016,BBB
+44,B,Fire Line Inc,"Lien Gonzalez, President; Edwin Fuentes, VP",edwin@fire-line.net,,,954-572-6441,Email on company site + Facebook
+45,B,Prestige Fire Protection Inc.,"Matthew Bamsey, President",prestigefirefl@gmail.com,,,954-548-4475,Email from company site
+46,B,Alpha Security and Fire Alarm Services,"Brian Pinnock, President; Gerald Pinnock, CEO",,,,954-587-6943,Sunbiz; emails online are unverified guesses
+47,B,Quickstop Transportation Services,"Kinisha Ambrose, Owner",contact@quickstoptransport.com,Quickstoptransport@outlook.com,Owner line 954-803-4455,954-918-4099,Federal NPI record + company site
+48,B,Towxperts LLC,"Delano A. Brae, Manager; Tashana Brae, Asst Manager",info@tow-xperts.com,,,954-629-0000,Sunbiz + company site
+49,B,Guardian Professional Security,"Anton Kalaydjian, Founder/President",,,,954-960-6142,Website guardiansworld.com
+50,B,Coral Springs Funeral Home,"Stephanie R. Hernandez, General Manager; Gregory P. Tammaro, Funeral Director in Charge",,,,954-233-9797,Staff page lists two GMs; confirm
+51,B,Casey Myers-Love And Grace Funeral and Cremation,Casey Myers,loveandgracefs@gmail.com,,,954-530-9101,Company website
+52,B,Emmanuel Funeral Home,"Rina Duvigneaud, registered agent",emmanuelfuneralhome@yahoo.com,,,954-942-0056,Directory listing
+53,B,Monarch Funeral Home & Cremation Services,"William 'Bill' Savino & Delight Savino, Owners; Karen M. Swab, Operations",info@monarchfuneralhome.com,,,954-953-4663,Company staff page + Sunbiz
+54,B,Makaya Care Transportation,"Valdo A. Gauda, Owner/Founder",makayacaretransportation@gmail.com,info@makayacare.com,,954-818-8951,Company website
+55,B,ITDV Non-Emergency Medical Transportation,,Itdvtransportation@gmail.com,,,954-348-5501,Owner not named publicly
+56,B,Fast Ice Limousine Services,"Ariel Martin Alemany, CEO/President",fasticeusa@gmail.com,,,954-278-2014,Company website
+57,B,Carey Limousine Florida,,,,,800-336-4646,National company; ask for Plantation ops manager
+58,C,The Broken Spring Garage Door Repair,,,,,954-414-9504,Family-owned; owner not named
+59,C,Alltronics Appliances & HVAC,"Jerome Amore, President/Owner",alltronicsrepair4767@gmail.com,,,954-658-6937,Company site + Sunbiz
+60,C,Synergy Cleaning Solutions,"Kira Lynn, Co-owner",info@synergycleaningsolutions.com,,,754-422-6064,Company site
+61,C,O C Landscaping,"Donald Rivera, President",southfloridalandscaping@gmail.com,,,954-224-5119,Email from a directory; confirm
