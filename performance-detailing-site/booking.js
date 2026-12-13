@@ -58,6 +58,14 @@
     { id: 'paint-correction', group: 'Exterior', name: 'Paint correction', note: 'Quoted after paint inspection', quote: true },
   ];
 
+  const REFERRAL_CREDIT = 25;
+  // A friend's referral link looks like ...com/?ref=Jane%20Doe — remember it for this visit.
+  let referrer = '';
+  try {
+    referrer = (new URLSearchParams(location.search).get('ref') || sessionStorage.getItem('pd-ref') || '').trim().slice(0, 40);
+    if (referrer) sessionStorage.setItem('pd-ref', referrer);
+  } catch (e) { /* storage blocked */ }
+
   const allPackages = menus.flatMap(menu => menu.packages.map(pkg => ({ ...pkg, menu })));
   const money = n => `$${n.toLocaleString('en-US')}`;
   const packagePrice = (pkg, vehicleId) => pkg.price + pkg.menu.surcharge[vehicleId];
@@ -98,6 +106,10 @@
           <div class="pd-booking-addons">
             ${addons.map(a => `<label class="pd-booking-choice pd-addon-choice" data-addon="${a.id}"><input type="checkbox" name="pd-addon" value="${a.id}"><span>${a.name}${a.note ? `<small>${a.note}</small>` : ''}</span><strong data-addon-price>${addonLabel(a)}</strong></label>`).join('')}
           </div>
+        </fieldset>
+        <fieldset>
+          <legend>Referred by a friend? <span class="pd-legend-note">Optional</span></legend>
+          <input class="pd-booking-input" type="text" name="pd-ref" maxlength="40" autocomplete="off" placeholder="Their name. You get $${REFERRAL_CREDIT} off your first detail">
         </fieldset>
       </form>
       <div class="pd-booking-lines" data-lines></div>
@@ -155,15 +167,17 @@
       if (box.checked) chosen.push(a);
     });
 
+    const ref = dialog.querySelector('[name="pd-ref"]').value.trim();
     const base = packagePrice(pkg, vehicle.id);
     const priced = chosen.filter(a => !a.quote);
-    const sum = base + priced.reduce((n, a) => n + a.price, 0);
+    const sum = base + priced.reduce((n, a) => n + a.price, 0) - (ref ? REFERRAL_CREDIT : 0);
     const hasFrom = chosen.some(a => a.from);
     const hasQuote = chosen.some(a => a.quote);
 
-    lines.innerHTML = chosen.length
+    lines.innerHTML = chosen.length || ref
       ? [`<div><span>${pkg.name}</span><span>${money(base)}</span></div>`]
-        .concat(chosen.map(a => `<div><span>${a.name}</span><span>${a.quote ? 'Quote' : money(a.price) + (a.from ? '+' : '')}</span></div>`)).join('')
+        .concat(chosen.map(a => `<div><span>${a.name}</span><span>${a.quote ? 'Quote' : money(a.price) + (a.from ? '+' : '')}</span></div>`))
+        .concat(ref ? [`<div class="pd-line-credit"><span>Referral credit</span><span>−${money(REFERRAL_CREDIT)}</span></div>`] : []).join('')
       : '';
     total.textContent = money(sum) + (hasFrom || hasQuote ? '+' : '');
     totalLabel.textContent = hasFrom || hasQuote ? 'Starting total' : 'Estimated total';
@@ -172,7 +186,7 @@
       : 'Heavily soiled vehicles may need extra time. We always confirm the price before we start.';
 
     const addonText = chosen.length ? ` with ${chosen.map(a => a.name.toLowerCase()).join(', ')}` : '';
-    const message = `Hi Performance Detailing & Fleet Services! I'd like to request ${pkg.name.replace(' · ', ' (') + ')'} for my ${vehicle.name}${addonText}. Estimate: ${total.textContent}. What appointments are available?`;
+    const message = `Hi Performance Detailing & Fleet Services! I'd like to request ${pkg.name.replace(' · ', ' (') + ')'} for my ${vehicle.name}${addonText}. Estimate: ${total.textContent}.${ref ? ` Referred by ${ref} ($${REFERRAL_CREDIT} off first detail).` : ''} What appointments are available?`;
     sms.href = `sms:${textNumber}?body=${encodeURIComponent(message)}`;
   }
 
@@ -183,6 +197,7 @@
     dialog.querySelector('[name="pd-vehicle"][value="sedan"]').checked = true;
     dialog.querySelector(`[name="pd-menu"][value="${selected.menu.id}"]`).checked = true;
     dialog.querySelectorAll('[name="pd-addon"]').forEach(box => { box.checked = false; });
+    dialog.querySelector('[name="pd-ref"]').value = referrer;
     renderPackages(selected.menu.id, selected.id);
     updateEstimate();
     dialog.showModal();
@@ -198,6 +213,7 @@
       openBooking(trigger.dataset.book, trigger);
     }
   });
+  dialog.querySelector('[name="pd-ref"]').addEventListener('input', updateEstimate);
   dialog.addEventListener('change', event => {
     if (event.target.name === 'pd-menu') renderPackages(event.target.value);
     updateEstimate();
@@ -211,7 +227,7 @@
   dialog.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
     // Only the selected radio in each group participates in normal Tab order.
-    const stops = Array.from(dialog.querySelectorAll('button, input:checked, input[type="checkbox"]:not(:disabled), a[href]'));
+    const stops = Array.from(dialog.querySelectorAll('button, input:checked, input[type="checkbox"]:not(:disabled), input[type="text"], a[href]'));
     const first = stops[0];
     const last = stops[stops.length - 1];
     if (event.shiftKey && document.activeElement === first) {
@@ -228,4 +244,13 @@
     returnFocus = null;
   });
   window.openPerformanceBooking = openBooking;
+
+  // Welcome bar for visitors who came from a referral link.
+  if (referrer && document.querySelector('.hero')) {
+    const bar = document.createElement('div');
+    bar.className = 'pd-ref-bar';
+    bar.innerHTML = `<div class="wrap"><span></span><a href="#services" data-book>Get my price</a></div>`;
+    bar.querySelector('span').textContent = `${referrer} sent you $${REFERRAL_CREDIT} off your first detail.`;
+    document.querySelector('.hero').before(bar);
+  }
 })();

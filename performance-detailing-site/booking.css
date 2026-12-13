@@ -111,3 +111,12 @@
   .pd-booking-vehicles, .pd-booking-menus { grid-template-columns: 1fr; }
   .pd-booking-addons { grid-template-columns: 1fr; }
 }
+
+/* ===== Referral ===== */
+.pd-booking-input { display: block; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--pd-line); border-radius: 5px; background: #1b1b1b; color: #f1f1f1; font: 500 13px/1.4 Inter, Arial, sans-serif; }
+.pd-booking-input:focus { outline: none; border-color: var(--pd-accent); }
+.pd-booking-input::placeholder { color: #808080; }
+.pd-booking-lines .pd-line-credit { color: #6fdc8c; }
+.pd-ref-bar { background: var(--lime, #e3262b); color: #fff; font-size: 13px; font-weight: 650; }
+.pd-ref-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 46px; padding-block: 6px; }
+.pd-ref-bar a { flex: none; text-decoration: underline; text-underline-offset: 4px; }
